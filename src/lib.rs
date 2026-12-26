@@ -1,5 +1,8 @@
 use std::io::{self, BufRead, Write};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct UniqOptions {
     pub count: bool,
