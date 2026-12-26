@@ -86,7 +86,10 @@ mod tests {
     fn counts_adjacent_duplicates() {
         let input = "apple\napple\nbanana\napple\n";
         let mut out = Vec::new();
-        let opts = UniqOptions { count: true, ..Default::default() };
+        let opts = UniqOptions {
+            count: true,
+            ..Default::default()
+        };
         uniq_stream(Cursor::new(input), &mut out, opts).unwrap();
         assert_eq!(
             String::from_utf8(out).unwrap(),
@@ -98,7 +101,11 @@ mod tests {
     fn filters_unique_and_repeated_with_ignore_case() {
         let input = "Foo\nfoo\nBar\n";
         let mut out = Vec::new();
-        let opts = UniqOptions { repeated_only: true, ignore_case: true, ..Default::default() };
+        let opts = UniqOptions {
+            repeated_only: true,
+            ignore_case: true,
+            ..Default::default()
+        };
         uniq_stream(Cursor::new(input), &mut out, opts).unwrap();
         assert_eq!(String::from_utf8(out).unwrap(), "Foo\n");
     }

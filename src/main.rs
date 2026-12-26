@@ -6,7 +6,11 @@ use clap::Parser;
 use cli_uniq::{UniqOptions, uniq_stream};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-uniq", version, about = "Report or omit adjacent matching lines")]
+#[command(
+    name = "cli-uniq",
+    version,
+    about = "Report or omit adjacent matching lines"
+)]
 struct Cli {
     /// Prefix lines by the number of occurrences
     #[arg(short = 'c', long = "count")]
